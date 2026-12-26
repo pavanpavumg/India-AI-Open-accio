@@ -5,7 +5,14 @@ import uuid
 from datetime import timedelta
 from typing import Any, Dict, List, Optional
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer
+    from mcp.server.transport_security import TransportSecuritySettings
+    _USING_MCP_V2 = True
+except ImportError:
+    from mcp.server.fastmcp import FastMCP as MCPServer
+    TransportSecuritySettings = None  # type: ignore
+    _USING_MCP_V2 = False
 from sqlmodel import Session, select
 
 from app.config import settings
@@ -29,11 +36,25 @@ current_mcp_user_id: contextvars.ContextVar[Optional[int]] = contextvars.Context
     "current_mcp_user_id", default=None
 )
 
-mcp = FastMCP(
-    "twiggy-genie",
-    stateless_http=True,
-    streamable_http_path="/",
-)
+if _USING_MCP_V2:
+    mcp = MCPServer("twiggy-genie")
+else:
+    mcp = MCPServer(
+        "twiggy-genie",
+        stateless_http=True,
+        streamable_http_path="/mcp",
+    )
+
+
+def create_mcp_http_app():
+    """Create the Streamable HTTP ASGI sub-app compatible with mcp 2.x and 1.x."""
+    if _USING_MCP_V2:
+        return mcp.streamable_http_app(
+            streamable_http_path="/mcp",
+            stateless_http=True,
+            transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
+        )
+    return mcp.streamable_http_app()
 
 
 def _resolve_user(session: Session, explicit_user_id: Optional[int] = None) -> User:

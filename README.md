@@ -47,7 +47,7 @@ Add your Gemini API key in `backend/.env` to enable Gemini tool calling:
 
 ```env
 GEMINI_API_KEY=your-gemini-api-key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Start the FastAPI + MCP server:
@@ -160,4 +160,43 @@ python evals/run_evals.py --base-url http://localhost:8000
 - **Average Latency** (`avg_latency_ms`)
 - **Total LLM Cost (USD)** (`total_cost_usd` from Gemini token usage)
 
-*(Run `python evals/run_evals.py` in your configured Python environment and paste your run's table/summary here once executed.)*
+### Latest Observed M6 Eval Results (`python evals/run_evals.py`)
+
+Executed end-to-end across all 40 official intents (`backend/seed_data/intents.json`) in deterministic MCP agent mode (`GEMINI_API_KEY` unset):
+
+| Metric | Value |
+| :--- | :--- |
+| Intents Evaluated | `40` |
+| Task Success Rate | `40/40 (100.0%)` |
+| Constraint Violations | `0` |
+| Average Tool Calls | `2.73` |
+| Average Latency | `150.7 ms` |
+| Total LLM Cost (USD) | `$0.000000` |
+
+Full per-intent results are saved to `backend/evals/eval_results.json`. Set `GEMINI_API_KEY` in `backend/.env` to benchmark live Gemini 3.5 Flash Lite tool calling and token costs.
+
+---
+
+## Hosting in Production
+
+This repository includes a multi-stage [Dockerfile](file:///c:/Users/DELL/Desktop/twiggy-genie/Dockerfile) and [render.yaml](file:///c:/Users/DELL/Desktop/twiggy-genie/render.yaml) so a single web service serves the React UI (`/`), REST/SSE API (`/api/*`), and remote MCP endpoint (`/mcp`).
+
+### Option 1: Render (Single-Service Docker, Free Tier Friendly)
+1. Push your latest commits to GitHub.
+2. In Render Dashboard, click **New → Blueprint** (or **New → Web Service** using `Docker` runtime) and select your GitHub repo.
+3. Set environment variable `GEMINI_API_KEY` (Render auto-generates `JWT_SECRET`).
+4. Once deployed, your live URLs are:
+   - App UI: `https://<your-service>.onrender.com`
+   - Health: `https://<your-service>.onrender.com/health`
+   - Eval Token: `https://<your-service>.onrender.com/api/eval/token`
+   - Remote MCP: `https://<your-service>.onrender.com/mcp`
+
+### Option 2: Docker Locally / Any Cloud (Railway, Fly.io, Cloud Run)
+```bash
+docker build -t twiggy-genie .
+docker run -p 8000:8000 -e GEMINI_API_KEY=your-key -e JWT_SECRET=your-secret twiggy-genie
+```
+
+### Option 3: Split Frontend (Vercel) + Backend (Render/Railway)
+- Set `VITE_API_BASE=https://<your-backend-domain>` in Vercel's environment variables.
+- Set `CORS_ORIGINS=["https://<your-vercel-app>.vercel.app"]` in the backend environment variables.

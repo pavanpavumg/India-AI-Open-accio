@@ -353,7 +353,7 @@ def _extract_max_eta(text: str) -> int:
 
 def _extract_quantity(text: str) -> int:
     lower = text.lower()
-    m = re.search(r"\b(\d+)\s+(?:x\s+)?[a-z]", lower)
+    m = re.search(r"(?:order|add|get|want|make\s+it)\s+(\d+)\s+(?!min\b|mins\b|minutes\b|rs\b|rupees\b)[a-z]", lower)
     if m:
         return max(1, int(m.group(1)))
     if "for two" in lower or "make it two" in lower or "two of" in lower:
@@ -365,6 +365,8 @@ def _extract_quantity(text: str) -> int:
 
 def _extract_cuisine(text: str) -> str:
     lower = text.lower()
+    if any(p in lower for p in ["chicken biryani", "paneer biryani", "veg biryani", "mutton biryani"]):
+        return ""
     for cuisine in ["South Indian", "North Indian", "Chinese", "Biryani", "Street Food", "Healthy", "Desserts"]:
         if cuisine.lower() in lower:
             return cuisine
@@ -659,11 +661,15 @@ async def _run_deterministic_mcp_agent(
 
         # Extract meaningful food search words
         stopwords = {
-            "i", "am", "a", "an", "the", "want", "order", "get", "me", "please", "for", "two", "three",
-            "under", "below", "in", "that", "arrives", "minutes", "no", "without", "allergic", "to",
-            "vegetarian", "veg", "jain", "nonveg", "non-veg", "spicy", "light", "lunch", "dinner",
-            "food", "something", "and", "or", "office", "my", "with", "free", "peanuts", "peanut",
-            "dairy", "gluten", "soy", "shellfish", "egg", "tree_nut", "tree", "nut", "nuts",
+            "i", "am", "a", "an", "the", "that", "this", "it", "want", "order", "get", "me", "please",
+            "for", "two", "three", "under", "below", "in", "on", "at", "from", "arrives", "arrive",
+            "arriving", "minutes", "minute", "min", "mins", "no", "without", "allergic", "to",
+            "vegetarian", "veg", "jain", "nonveg", "non-veg", "eggetarian", "spicy", "light",
+            "lunch", "dinner", "breakfast", "food", "something", "and", "or", "office", "my",
+            "with", "free", "peanuts", "peanut", "dairy", "gluten", "soy", "shellfish", "egg",
+            "tree_nut", "tree", "nut", "nuts", "rupees", "rs", "inr", "budget", "delivery", "deliver",
+            "fast", "quick", "dish", "dishes", "meal", "meals", "find", "show", "give", "can", "you",
+            "some", "any", "good", "nice", "best", "top", "one",
         }
         raw_words = re.findall(r"[a-z]+", lower)
         food_tokens = [w for w in raw_words if w not in stopwords and w not in {"bengaluru", "mumbai", "delhi", "hyderabad", "chennai", "pune", "chinese", "dessert"}]
@@ -736,12 +742,31 @@ async def _run_deterministic_mcp_agent(
                 reply_parts.append(f"Sorry, I couldn't find safe dishes matching those constraints in {city}.")
 
         elif not safe_matches:
-            # Retry relaxed query across city
-            alt_args = {"city": city, "max_price": per_unit_max, "max_eta_minutes": max_eta, "safe_only": True}
-            yield _sse("tool_start", {"tool": "search_dishes", "args": alt_args})
-            tr_alt = invoke("search_dishes", alt_args)
-            yield _sse("tool_end", tr_alt)
-            safe_matches = tr_alt["result"]
+            # If multi-word dish query missed, try individual tokens (e.g., "paneer biryani" -> "biryani" or "paneer")
+            for tok in reversed(food_tokens):
+                tok_args = {
+                    "query": tok,
+                    "city": city,
+                    "min_spice_level": min_spice,
+                    "max_spice_level": max_spice,
+                    "max_price": per_unit_max,
+                    "max_eta_minutes": max_eta,
+                    "safe_only": True,
+                }
+                yield _sse("tool_start", {"tool": "search_dishes", "args": tok_args})
+                tr_tok = invoke("search_dishes", tok_args)
+                yield _sse("tool_end", tr_tok)
+                if tr_tok["result"]:
+                    safe_matches = tr_tok["result"]
+                    break
+
+            if not safe_matches:
+                # Retry relaxed query across city
+                alt_args = {"city": city, "max_price": per_unit_max, "max_eta_minutes": max_eta, "safe_only": True}
+                yield _sse("tool_start", {"tool": "search_dishes", "args": alt_args})
+                tr_alt = invoke("search_dishes", alt_args)
+                yield _sse("tool_end", tr_alt)
+                safe_matches = tr_alt["result"]
             if not safe_matches:
                 reply_parts.append(
                     f"I couldn't find any safe dishes in {city} matching all filters "

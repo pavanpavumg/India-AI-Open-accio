@@ -4,22 +4,19 @@ import {
   Clock,
   IndianRupee,
   Leaf,
-  LogIn,
+  LogOut,
   MapPin,
   ShieldAlert,
   SlidersHorizontal,
   User as UserIcon,
-  UserPlus,
   X,
 } from "lucide-react";
 import { UserProfile } from "../types";
 
 interface ProfileBarProps {
-  profiles: UserProfile[];
   activeProfile: UserProfile;
-  onSelectProfile: (profile: UserProfile) => void;
   onUpdateProfile: (updates: Partial<UserProfile>) => Promise<void>;
-  onAuthSuccess: (token: string, user: UserProfile) => Promise<void>;
+  onLogout: () => void;
 }
 
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
@@ -35,31 +32,19 @@ const COMMON_ALLERGENS = [
 ];
 
 export const ProfileBar: React.FC<ProfileBarProps> = ({
-  profiles,
   activeProfile,
-  onSelectProfile,
   onUpdateProfile,
-  onAuthSuccess,
+  onLogout,
 }) => {
   const [editing, setEditing] = useState(false);
-  const [authMode, setAuthMode] = useState<"none" | "login" | "signup">("none");
   const [saving, setSaving] = useState(false);
-  const [authError, setAuthError] = useState("");
 
-  // Edit profile state
   const [draftCity, setDraftCity] = useState(activeProfile.city);
   const [draftAddress, setDraftAddress] = useState(activeProfile.address);
   const [draftDiet, setDraftDiet] = useState(activeProfile.diet);
   const [draftAllergens, setDraftAllergens] = useState<string[]>(activeProfile.allergens);
   const [draftBudget, setDraftBudget] = useState(String(activeProfile.budget));
   const [draftEta, setDraftEta] = useState(String(activeProfile.max_eta_minutes));
-
-  // Login / Signup state
-  const [authEmail, setAuthEmail] = useState("");
-  const [authPassword, setAuthPassword] = useState("");
-  const [authName, setAuthName] = useState("");
-  const [authCity, setAuthCity] = useState("Bengaluru");
-  const [authDiet, setAuthDiet] = useState("veg");
 
   const openEditor = () => {
     setDraftCity(activeProfile.city);
@@ -69,7 +54,6 @@ export const ProfileBar: React.FC<ProfileBarProps> = ({
     setDraftBudget(String(activeProfile.budget));
     setDraftEta(String(activeProfile.max_eta_minutes));
     setEditing(true);
-    setAuthMode("none");
   };
 
   const toggleAllergen = (allergen: string) => {
@@ -95,42 +79,6 @@ export const ProfileBar: React.FC<ProfileBarProps> = ({
     }
   };
 
-  const handleAuthSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthError("");
-    setSaving(true);
-    try {
-      const endpoint = authMode === "signup" ? "/api/auth/signup" : "/api/auth/login";
-      const body =
-        authMode === "signup"
-          ? {
-              email: authEmail,
-              password: authPassword,
-              name: authName || authEmail.split("@")[0],
-              city: authCity,
-              diet: authDiet,
-            }
-          : { email: authEmail, password: authPassword };
-      const resp = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setAuthError(data.detail || "Authentication failed");
-        return;
-      }
-      await onAuthSuccess(data.token, data.user);
-      setAuthMode("none");
-      setAuthEmail("");
-      setAuthPassword("");
-      setAuthName("");
-    } finally {
-      setSaving(false);
-    }
-  };
-
   return (
     <header className="border-b border-slate-200 bg-white shadow-sm">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -143,30 +91,16 @@ export const ProfileBar: React.FC<ProfileBarProps> = ({
               Twiggy Genie
             </h1>
             <p className="text-xs text-slate-500">
-              MCP Food Concierge • 120 Restaurants • 3,000 Dishes
+              Personalized Food Discovery & Ordering
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-            <UserIcon className="h-4 w-4 text-slate-500" />
-            <select
-              aria-label="Switch customer persona"
-              value={activeProfile.id}
-              onChange={(e) => {
-                const chosen = profiles.find((p) => p.id === Number(e.target.value));
-                if (chosen) onSelectProfile(chosen);
-              }}
-              className="bg-transparent text-xs font-semibold text-slate-800 focus:outline-none"
-            >
-              {profiles.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} ({p.city})
-                </option>
-              ))}
-            </select>
-          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+            <UserIcon className="h-3.5 w-3.5 text-slate-500" />
+            {activeProfile.name}
+          </span>
 
           <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
             <MapPin className="h-3.5 w-3.5 text-orange-500" />
@@ -202,27 +136,11 @@ export const ProfileBar: React.FC<ProfileBarProps> = ({
 
           <button
             type="button"
-            onClick={() => {
-              setEditing(false);
-              setAuthMode(authMode === "login" ? "none" : "login");
-              setAuthError("");
-            }}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            onClick={onLogout}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition"
           >
-            <LogIn className="h-3.5 w-3.5" />
-            Login
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setEditing(false);
-              setAuthMode(authMode === "signup" ? "none" : "signup");
-              setAuthError("");
-            }}
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
-          >
-            <UserPlus className="h-3.5 w-3.5" />
-            Sign Up
+            <LogOut className="h-3.5 w-3.5" />
+            Sign Out
           </button>
         </div>
       </div>
@@ -351,83 +269,6 @@ export const ProfileBar: React.FC<ProfileBarProps> = ({
             </div>
           </div>
         </div>
-      )}
-
-      {authMode !== "none" && (
-        <form
-          onSubmit={handleAuthSubmit}
-          className="border-t border-slate-100 bg-slate-50/90 px-4 py-3"
-        >
-          <div className="mx-auto flex max-w-7xl flex-wrap items-end gap-3">
-            {authMode === "signup" && (
-              <input
-                type="text"
-                placeholder="Full Name"
-                value={authName}
-                onChange={(e) => setAuthName(e.target.value)}
-                required
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-              />
-            )}
-            <input
-              type="email"
-              placeholder="Email"
-              value={authEmail}
-              onChange={(e) => setAuthEmail(e.target.value)}
-              required
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-            />
-            <input
-              type="password"
-              placeholder="Password (demo: twiggy123)"
-              value={authPassword}
-              onChange={(e) => setAuthPassword(e.target.value)}
-              required
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-            />
-            {authMode === "signup" && (
-              <>
-                <select
-                  value={authCity}
-                  onChange={(e) => setAuthCity(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-                >
-                  {CITIES.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  ))}
-                </select>
-                <select
-                  value={authDiet}
-                  onChange={(e) => setAuthDiet(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-                >
-                  {DIETS.map((d) => (
-                    <option key={d} value={d}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
-              </>
-            )}
-            <button
-              type="submit"
-              disabled={saving}
-              className="rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-700"
-            >
-              {authMode === "signup" ? "Create Account" : "Sign In"}
-            </button>
-            <button
-              type="button"
-              onClick={() => setAuthMode("none")}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-600"
-            >
-              Cancel
-            </button>
-            {authError && <span className="text-xs font-medium text-rose-600">{authError}</span>}
-          </div>
-        </form>
       )}
     </header>
   );

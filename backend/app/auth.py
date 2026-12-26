@@ -114,23 +114,16 @@ def resolve_user_from_bearer(authorization: Optional[str], session: Session) -> 
 
 def get_current_user(
     authorization: Optional[str] = Header(default=None),
-    x_user_id: Optional[int] = Header(default=None),
     session: Session = Depends(get_session),
 ) -> User:
-    """Resolve authenticated user via Bearer JWT, optional X-User-Id (UI), or default demo user."""
+    """Resolve authenticated user strictly from Authorization: Bearer <token>."""
     user = resolve_user_from_bearer(authorization, session)
-    if user:
-        return user
-
-    if x_user_id is not None:
-        user = session.get(User, x_user_id)
-        if user:
-            return user
-
-    default_user = session.exec(select(User).order_by(User.id)).first()
-    if not default_user:
-        raise HTTPException(status_code=404, detail="No seeded users found")
-    return default_user
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required. Provide Authorization: Bearer <token>.",
+        )
+    return user
 
 
 @router.post("/auth/signup")
@@ -220,15 +213,6 @@ def issue_eval_token(req: EvalTokenRequest, session: Session = Depends(get_sessi
         "token_type": "bearer",
         "user": _public_user(user),
     }
-
-
-@router.get("/profiles")
-def list_profiles(session: Session = Depends(get_session)):
-    """List seeded demo accounts (non-eval) for quick UI switching."""
-    users = session.exec(
-        select(User).where(~User.email.endswith("@twiggy.eval")).order_by(User.id)
-    ).all()
-    return [_public_user(u) for u in users]
 
 
 @router.get("/profile")

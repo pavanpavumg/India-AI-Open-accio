@@ -1,6 +1,7 @@
 """FastAPI entrypoint: mounts Bearer-authenticated MCP Streamable HTTP at /mcp, CORS, and REST/SSE APIs."""
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Dict, List, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -19,6 +20,7 @@ from app.mcp_server import (
     add_to_cart,
     cancel_order,
     clear_cart,
+    create_mcp_http_app,
     current_mcp_user_id,
     mcp,
     place_order,
@@ -88,7 +90,6 @@ async def mcp_bearer_auth_middleware(request: Request, call_next):
 
 
 app.include_router(auth.router)
-app.mount("/mcp", mcp.streamable_http_app())
 
 
 class ChatRequest(BaseModel):
@@ -276,3 +277,24 @@ def cancel_user_order(order_id: str, user: User = Depends(get_current_user)):
 def trigger_simulator_tick():
     advanced = order_simulator.tick_once()
     return {"advanced": advanced}
+
+
+# Mount Streamable HTTP MCP sub-app + built frontend SPA (when present) at root
+_mcp_http_app = create_mcp_http_app()
+_frontend_dist = Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
+
+if _frontend_dist.exists():
+    from starlette.staticfiles import StaticFiles
+
+    _static_spa = StaticFiles(directory=str(_frontend_dist), html=True)
+
+    async def _root_dispatcher(scope, receive, send):
+        path = scope.get("path", "")
+        if path == "/mcp" or path.startswith("/mcp/"):
+            await _mcp_http_app(scope, receive, send)
+        else:
+            await _static_spa(scope, receive, send)
+
+    app.mount("/", _root_dispatcher)
+else:
+    app.mount("/", _mcp_http_app)

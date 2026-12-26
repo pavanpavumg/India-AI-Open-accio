@@ -198,7 +198,7 @@ export const CartPanel: React.FC<CartPanelProps> = ({
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
           >
             <RefreshCw className="h-3 w-3" />
-            Tick State
+            Refresh
           </button>
         </div>
 
@@ -232,7 +232,7 @@ export const CartPanel: React.FC<CartPanelProps> = ({
                           : "bg-sky-100 text-sky-700"
                       }`}
                     >
-                      {order.status.replaceAll("_", " ")}
+                      {order.status.replace(/_/g, " ")}
                     </span>
                   </div>
 

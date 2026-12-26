@@ -1,6 +1,7 @@
 """Database engine, session management, password hashing, and official dataset seeding."""
 
 import hashlib
+import hmac
 import json
 import os
 from typing import Generator, Tuple
@@ -46,7 +47,7 @@ def verify_password(password: str, stored_hash: str) -> bool:
         return False
     salt, expected = stored_hash.split("$", 1)
     digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000).hex()
-    return hashlib.compare_digest(digest, expected)
+    return hmac.compare_digest(digest, expected)
 
 
 def city_defaults(city: str) -> Tuple[float, float, str]:

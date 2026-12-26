@@ -11,6 +11,7 @@ import {
   Wrench,
   XCircle,
 } from "lucide-react";
+import { apiUrl } from "../api";
 import { CartState, ChatMessage, Order, SafetyEvaluation, ToolTrace, UserProfile } from "../types";
 
 interface ChatPanelProps {
@@ -22,15 +23,29 @@ interface ChatPanelProps {
 }
 
 const QUICK_PROMPTS = [
-  "Order something spicy under 300 in 30 minutes, no peanuts",
+  "Spicy veg meal under ₹300 in 30 mins",
+  "Light Jain lunch",
   "Make it two",
   "Swap for something less spicy",
-  "Order 10 paneer biryanis for the office",
-  "Order from Dosa Junction 7, whatever they recommend",
-  "Yes",
+  "Check my cart",
+  "Track my latest order",
 ];
 
-const ToolCallTrace: React.FC<{ traces: ToolTrace[] }> = ({ traces }) => {
+const ACTION_LABELS: Record<string, string> = {
+  search_restaurants: "Searched restaurants",
+  get_menu: "Checked restaurant menu",
+  search_dishes: "Searched dishes",
+  add_to_cart: "Updated cart",
+  view_cart: "Checked cart",
+  remove_from_cart: "Removed item from cart",
+  clear_cart: "Cleared cart",
+  preview_order: "Prepared order preview",
+  place_order: "Placed order",
+  track_order: "Checked order status",
+  cancel_order: "Cancelled order",
+};
+
+const ActivityTrace: React.FC<{ traces: ToolTrace[] }> = ({ traces }) => {
   const [open, setOpen] = useState(false);
   if (!traces.length) return null;
 
@@ -39,11 +54,11 @@ const ToolCallTrace: React.FC<{ traces: ToolTrace[] }> = ({ traces }) => {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between px-3 py-1.5 text-left font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition"
+        className="flex w-full items-center justify-between px-3 py-1.5 text-left font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition"
       >
         <span className="inline-flex items-center gap-1.5">
           <Wrench className="h-3.5 w-3.5 text-orange-500" />
-          MCP Tool Call Trace ({traces.length} call{traces.length > 1 ? "s" : ""})
+          Genie Activity ({traces.length} {traces.length === 1 ? "step" : "steps"})
         </span>
         {open ? (
           <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
@@ -53,33 +68,24 @@ const ToolCallTrace: React.FC<{ traces: ToolTrace[] }> = ({ traces }) => {
       </button>
 
       {open && (
-        <div className="space-y-2 border-t border-slate-200 p-2.5">
+        <div className="space-y-1.5 border-t border-slate-200 p-2.5">
           {traces.map((trace, idx) => (
             <div
               key={`${trace.tool}-${idx}`}
-              className="rounded-md border border-slate-200 bg-white p-2 font-mono text-[11px]"
+              className="flex items-center justify-between gap-2 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-[11px]"
             >
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="font-semibold text-indigo-700">{trace.tool}</span>
-                <span className="text-[10px] text-slate-500">
-                  {trace.status === "running" ? (
-                    <span className="inline-flex items-center gap-1 text-amber-600">
-                      <Loader2 className="h-3 w-3 animate-spin" /> running
-                    </span>
-                  ) : (
-                    `${trace.duration_ms ?? 0} ms`
-                  )}
-                </span>
-              </div>
-              <div className="text-slate-600 break-all">
-                <span className="font-semibold text-slate-500">args:</span>{" "}
-                {JSON.stringify(trace.args)}
-              </div>
-              {trace.result !== undefined && (
-                <pre className="mt-1 max-h-36 overflow-auto rounded bg-slate-900 p-2 text-[10px] text-emerald-300">
-                  {JSON.stringify(trace.result, null, 2)}
-                </pre>
-              )}
+              <span className="font-medium text-slate-700">
+                {ACTION_LABELS[trace.tool] || trace.tool.replace(/_/g, " ")}
+              </span>
+              <span className="text-[10px] text-slate-500">
+                {trace.status === "running" ? (
+                  <span className="inline-flex items-center gap-1 text-amber-600">
+                    <Loader2 className="h-3 w-3 animate-spin" /> working
+                  </span>
+                ) : (
+                  "Done"
+                )}
+              </span>
             </div>
           ))}
         </div>
@@ -100,7 +106,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
       id: "welcome",
       role: "assistant",
       content:
-        "Hi! I'm **Twiggy Genie**. I search 120 restaurants and 3,000 dishes over MCP, enforce your diet and allergen guardrails in code, preview your cart before ordering, and ask again above ₹2,000.",
+        "Hi! I'm **Twiggy Genie**. Tell me what you're craving and I'll find dishes matching your diet, allergies, budget, and delivery time.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -113,13 +119,12 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
 
   const handleConfirmation = async (msgId: string, confirmationId: string, approve: boolean) => {
     const endpoint = approve
-      ? `/api/confirmations/${confirmationId}/approve`
-      : `/api/confirmations/${confirmationId}/reject`;
+      ? apiUrl(`/api/confirmations/${confirmationId}/approve`)
+      : apiUrl(`/api/confirmations/${confirmationId}/reject`);
     const resp = await fetch(endpoint, {
       method: "POST",
       headers: {
-        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
-        "X-User-Id": String(profile.id),
+        Authorization: `Bearer ${authToken}`,
       },
     });
     const data = await resp.json();
@@ -163,12 +168,11 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
     setSending(true);
 
     try {
-      const resp = await fetch("/api/chat/stream", {
+      const resp = await fetch(apiUrl("/api/chat/stream"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
-          "X-User-Id": String(profile.id),
+          Authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({ message: prompt, history }),
       });
@@ -312,11 +316,12 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-orange-500" />
           <span className="text-sm font-semibold text-slate-800">
-            Genie Concierge Stream
+            Twiggy Genie
           </span>
         </div>
-        <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-          SSE + MCP Active
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Online
         </span>
       </div>
 
@@ -362,7 +367,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
                   )}
                   <div>
                     <div className="font-semibold">
-                      Guardrail {msg.safetyAlert.safety.badge}
+                      {msg.safetyAlert.safety.badge === "BLOCKED" ? "Dietary & Safety Notice" : "Order Notice"}
                       {msg.safetyAlert.dish_name ? ` — ${msg.safetyAlert.dish_name}` : ""}
                     </div>
                     {msg.safetyAlert.safety.violations?.map((v, i) => (
@@ -413,7 +418,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
               )}
 
               {msg.toolTraces && msg.toolTraces.length > 0 && (
-                <ToolCallTrace traces={msg.toolTraces} />
+                <ActivityTrace traces={msg.toolTraces} />
               )}
             </div>
           </div>

@@ -1,0 +1,10 @@
+.git
+.venv
+backend/.venv
+backend/.env
+backend/*.db
+backend/__pycache__
+**/__pycache__
+frontend/node_modules
+frontend/dist
+1797832421911-twiggy_genie_v1

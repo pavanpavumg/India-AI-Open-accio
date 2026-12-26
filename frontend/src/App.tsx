@@ -1,42 +1,36 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { apiUrl } from "./api";
+import { AuthScreen } from "./components/AuthScreen";
 import { CartPanel } from "./components/CartPanel";
 import { ChatPanel } from "./components/ChatPanel";
 import { ProfileBar } from "./components/ProfileBar";
 import { CartState, Order, UserProfile } from "./types";
 
-const DEFAULT_PROFILE: UserProfile = {
-  id: 1,
-  email: "aarav@twiggy.local",
-  name: "Aarav Sharma",
-  address: "100 Feet Road, Indiranagar, Bengaluru",
-  city: "Bengaluru",
-  diet: "veg",
-  allergens: ["peanut"],
-  budget: 500,
-  max_eta_minutes: 40,
-};
+const TOKEN_STORAGE_KEY = "twiggy_genie_token";
 
 export function App() {
-  const [profiles, setProfiles] = useState<UserProfile[]>([DEFAULT_PROFILE]);
-  const [activeProfile, setActiveProfile] = useState<UserProfile>(DEFAULT_PROFILE);
-  const [authToken, setAuthToken] = useState<string>("");
+  const [authToken, setAuthToken] = useState<string>(
+    () => localStorage.getItem(TOKEN_STORAGE_KEY) || ""
+  );
+  const [activeProfile, setActiveProfile] = useState<UserProfile | null>(null);
+  const [checkingSession, setCheckingSession] = useState<boolean>(true);
   const [cart, setCart] = useState<CartState | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
 
   const authHeaders = useCallback(
-    (profileId: number, token: string): Record<string, string> => ({
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      "X-User-Id": String(profileId),
+    (token: string): Record<string, string> => ({
+      Authorization: `Bearer ${token}`,
     }),
     []
   );
 
   const fetchCartAndOrders = useCallback(
-    async (profileId: number, token: string) => {
-      const headers = authHeaders(profileId, token);
+    async (token: string) => {
+      if (!token) return;
+      const headers = authHeaders(token);
       const [cartResp, ordersResp] = await Promise.all([
-        fetch("/api/cart", { headers }),
-        fetch("/api/orders", { headers }),
+        fetch(apiUrl("/api/cart"), { headers }),
+        fetch(apiUrl("/api/orders"), { headers }),
       ]);
       if (cartResp.ok) setCart(await cartResp.json());
       if (ordersResp.ok) setOrders(await ordersResp.json());
@@ -44,79 +38,79 @@ export function App() {
     [authHeaders]
   );
 
-  const authenticatePersona = useCallback(
-    async (profile: UserProfile) => {
-      const resp = await fetch("/api/eval/token", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: profile.email,
-          city: profile.city,
-          diet: profile.diet,
-          allergens: profile.allergens,
-          budget: profile.budget,
-        }),
-      });
-      if (resp.ok) {
-        const data = await resp.json();
-        setAuthToken(data.token);
-        setActiveProfile(data.user);
-        await fetchCartAndOrders(data.user.id, data.token);
-      }
+  const handleLogout = useCallback(() => {
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    setAuthToken("");
+    setActiveProfile(null);
+    setCart(null);
+    setOrders([]);
+  }, []);
+
+  const handleAuthSuccess = useCallback(
+    async (token: string, user: UserProfile) => {
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
+      setAuthToken(token);
+      setActiveProfile(user);
+      await fetchCartAndOrders(token);
     },
     [fetchCartAndOrders]
   );
 
-  const handleAuthSuccess = async (token: string, user: UserProfile) => {
-    setAuthToken(token);
-    setActiveProfile(user);
-    setProfiles((prev) =>
-      prev.some((p) => p.id === user.id) ? prev : [...prev, user]
-    );
-    await fetchCartAndOrders(user.id, token);
-  };
-
   useEffect(() => {
     (async () => {
-      const resp = await fetch("/api/profiles");
-      if (resp.ok) {
-        const list: UserProfile[] = await resp.json();
-        if (list.length > 0) {
-          setProfiles(list);
-          await authenticatePersona(list[0]);
+      if (!authToken) {
+        setCheckingSession(false);
+        return;
+      }
+      try {
+        const resp = await fetch(apiUrl("/api/profile"), {
+          headers: authHeaders(authToken),
+        });
+        if (resp.ok) {
+          const user: UserProfile = await resp.json();
+          setActiveProfile(user);
+          await fetchCartAndOrders(authToken);
+        } else {
+          handleLogout();
         }
+      } catch {
+        handleLogout();
+      } finally {
+        setCheckingSession(false);
       }
     })();
-  }, [authenticatePersona]);
+  }, [authToken, authHeaders, fetchCartAndOrders, handleLogout]);
 
   useEffect(() => {
+    if (!authToken || !activeProfile) return;
     const timer = setInterval(() => {
-      fetchCartAndOrders(activeProfile.id, authToken).catch(() => {});
+      fetchCartAndOrders(authToken).catch(() => {});
     }, 3000);
     return () => clearInterval(timer);
-  }, [activeProfile.id, authToken, fetchCartAndOrders]);
+  }, [authToken, activeProfile, fetchCartAndOrders]);
 
   const handleUpdateProfile = async (updates: Partial<UserProfile>) => {
-    const resp = await fetch("/api/profile", {
+    if (!authToken) return;
+    const resp = await fetch(apiUrl("/api/profile"), {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
-        ...authHeaders(activeProfile.id, authToken),
+        ...authHeaders(authToken),
       },
       body: JSON.stringify(updates),
     });
     if (resp.ok) {
       const updated: UserProfile = await resp.json();
       setActiveProfile(updated);
-      setProfiles((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
-      await fetchCartAndOrders(updated.id, authToken);
+      await fetchCartAndOrders(authToken);
     }
   };
 
   const handleRemoveItem = async (dishId: string) => {
-    const resp = await fetch(`/api/cart/items/${dishId}`, {
+    if (!authToken) return;
+    const resp = await fetch(apiUrl(`/api/cart/items/${dishId}`), {
       method: "DELETE",
-      headers: authHeaders(activeProfile.id, authToken),
+      headers: authHeaders(authToken),
     });
     if (resp.ok) {
       const data = await resp.json();
@@ -125,9 +119,10 @@ export function App() {
   };
 
   const handleClearCart = async () => {
-    const resp = await fetch("/api/cart", {
+    if (!authToken) return;
+    const resp = await fetch(apiUrl("/api/cart"), {
       method: "DELETE",
-      headers: authHeaders(activeProfile.id, authToken),
+      headers: authHeaders(authToken),
     });
     if (resp.ok) {
       const data = await resp.json();
@@ -136,38 +131,50 @@ export function App() {
   };
 
   const handleCheckout = async () => {
-    const resp = await fetch("/api/orders/checkout", {
+    if (!authToken) return;
+    const resp = await fetch(apiUrl("/api/orders/checkout"), {
       method: "POST",
-      headers: authHeaders(activeProfile.id, authToken),
+      headers: authHeaders(authToken),
     });
     if (resp.ok) {
-      await fetchCartAndOrders(activeProfile.id, authToken);
+      await fetchCartAndOrders(authToken);
     }
   };
 
   const handleCancelOrder = async (orderId: string) => {
-    const resp = await fetch(`/api/orders/${orderId}/cancel`, {
+    if (!authToken) return;
+    const resp = await fetch(apiUrl(`/api/orders/${orderId}/cancel`), {
       method: "POST",
-      headers: authHeaders(activeProfile.id, authToken),
+      headers: authHeaders(authToken),
     });
     if (resp.ok) {
-      await fetchCartAndOrders(activeProfile.id, authToken);
+      await fetchCartAndOrders(authToken);
     }
   };
 
-  const handleAdvanceSimulator = async () => {
-    await fetch("/api/orders/simulate-tick", { method: "POST" });
-    await fetchCartAndOrders(activeProfile.id, authToken);
+  const handleRefreshOrders = async () => {
+    if (!authToken) return;
+    await fetchCartAndOrders(authToken);
   };
+
+  if (checkingSession) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-100 text-sm text-slate-500">
+        Loading Twiggy Genie...
+      </div>
+    );
+  }
+
+  if (!authToken || !activeProfile) {
+    return <AuthScreen onAuthSuccess={handleAuthSuccess} />;
+  }
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
       <ProfileBar
-        profiles={profiles}
         activeProfile={activeProfile}
-        onSelectProfile={authenticatePersona}
         onUpdateProfile={handleUpdateProfile}
-        onAuthSuccess={handleAuthSuccess}
+        onLogout={handleLogout}
       />
 
       <main className="mx-auto grid max-w-7xl grid-cols-1 gap-4 p-4 lg:grid-cols-12">
@@ -179,7 +186,7 @@ export function App() {
             onOrderUpdated={(order) =>
               setOrders((prev) => [order, ...prev.filter((o) => o.id !== order.id)])
             }
-            onRefreshAll={() => fetchCartAndOrders(activeProfile.id, authToken)}
+            onRefreshAll={() => fetchCartAndOrders(authToken)}
           />
         </div>
 
@@ -191,7 +198,7 @@ export function App() {
             onClearCart={handleClearCart}
             onCheckout={handleCheckout}
             onCancelOrder={handleCancelOrder}
-            onAdvanceSimulator={handleAdvanceSimulator}
+            onAdvanceSimulator={handleRefreshOrders}
           />
         </div>
       </main>

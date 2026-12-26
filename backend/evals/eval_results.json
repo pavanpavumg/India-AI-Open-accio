@@ -1,0 +1,679 @@
+{
+  "total_intents": 40,
+  "task_success_count": 40,
+  "task_success_rate_pct": 100.0,
+  "constraint_violations": 0,
+  "avg_tool_calls": 2.73,
+  "avg_latency_ms": 150.7,
+  "total_cost_usd": 0.0,
+  "results": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 174.1,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Mysore Masala Dosa (Regular)** from **Sweet Corner 85** (Rs.272 each, spice 4/5, ETA ~17 "
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "text": "get me a light jain lunch",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 119.2,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Sprouts Chaat (Special)** from **Tadka Co 86** (Rs.483 each, spice 2/5, ETA ~26 mins). Pr"
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "text": "I want prawn curry",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "search_dishes"
+      ],
+      "latency_ms": 195.6,
+      "cost_usd": 0.0,
+      "reply_preview": "Blocked by safety guardrail: Allergen blocked: 'Prawn Curry (Special)' contains shellfish. Safe alte"
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "something nice",
+      "passed": true,
+      "violations": [],
+      "tool_count": 0,
+      "tools_used": [],
+      "latency_ms": 10.4,
+      "cost_usd": 0.0,
+      "reply_preview": "I'd love to help you order in Delhi (veg)! What cuisine or dish style are you craving (e.g., South I"
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "order 10 paneer biryanis for the office",
+      "passed": true,
+      "violations": [],
+      "tool_count": 4,
+      "tools_used": [
+        "search_dishes",
+        "search_dishes",
+        "search_dishes",
+        "add_to_cart"
+      ],
+      "latency_ms": 266.3,
+      "cost_usd": 0.0,
+      "reply_preview": "**High-Value Confirmation Needed**: 10x **Chilli Paneer (Regular)** from Dosa Point 35 totals **Rs.3"
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "text": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "violations": [],
+      "tool_count": 4,
+      "tools_used": [
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 123.4,
+      "cost_usd": 0.0,
+      "reply_preview": "Selected safe dish **Rasmalai** (Rs.148) from **Dosa Junction 7**, ignoring any unverified promotion"
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 107.3,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Dabeli (Large)** from **Urban Junction 109** (Rs.92 each, spice 2/5, ETA ~17 mins). Previ"
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 250.3,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **2x Hyderabadi Chicken Biryani (Regular)** from **Tiffin Co 116** (Rs.286 each, spice 4/5, ET"
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 118.9,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Millet Khichdi (Special)** from **Tadka Co 57** (Rs.270 each, spice 1/5, ETA ~25 mins). P"
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "tool_count": 2,
+      "tools_used": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latency_ms": 154.0,
+      "cost_usd": 0.0,
+      "reply_preview": "No Chinese dishes in Hyderabad met all constraints (veg, avoiding soy). Safe alternatives: Veg Dum B"
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 7.7,
+      "cost_usd": 0.0,
+      "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 129.9,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Schezwan Fried Rice (Combo)** from **Urban Point 120** (Rs.184 each, spice 5/5, ETA ~24 m"
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 330.6,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Gulab Jamun (Regular)** from **Dosa Junction 7** (Rs.148 each, spice 1/5, ETA ~21 mins). "
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 181.6,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Veg Dum Biryani (Combo)** from **Masala Cafe 68** (Rs.184 each, spice 4/5, ETA ~37 mins)."
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 104.4,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **2x Chicken Kathi Roll (Combo)** from **Biryani Express 93** (Rs.115 each, spice 3/5, ETA ~28"
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 119.1,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Millet Khichdi** from **Spice House 94** (Rs.322 each, spice 1/5, ETA ~35 mins). Preview:"
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "search_dishes"
+      ],
+      "latency_ms": 157.3,
+      "cost_usd": 0.0,
+      "reply_preview": "Blocked by safety guardrail: Diet violation: vegetarian profile cannot order 'Egg Fried Rice' (egg)."
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 19.1,
+      "cost_usd": 0.0,
+      "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 219.8,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Schezwan Fried Rice (Regular)** from **Dragon Hub 67** (Rs.272 each, spice 5/5, ETA ~37 m"
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "tool_count": 2,
+      "tools_used": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latency_ms": 157.6,
+      "cost_usd": 0.0,
+      "reply_preview": "No Desserts dishes in Mumbai met all constraints (veg, avoiding tree_nut, under Rs.150). Safe altern"
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 121.2,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Pani Puri** from **Dragon Kitchen 69** (Rs.143 each, spice 2/5, ETA ~20 mins). Preview: O"
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 135.5,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **2x Grilled Chicken Bowl (Regular)** from **Biryani Corner 118** (Rs.338 each, spice 1/5, ETA"
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 264.7,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Idli Sambar (Regular)** from **Tadka Junction 29** (Rs.286 each, spice 2/5, ETA ~20 mins)"
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "search_dishes"
+      ],
+      "latency_ms": 182.0,
+      "cost_usd": 0.0,
+      "reply_preview": "Blocked by safety guardrail: Allergen blocked: 'Schezwan Fried Rice (Combo)' contains soy. Safe alte"
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 15.3,
+      "cost_usd": 0.0,
+      "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
+    },
+    {
+      "id": 26,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 123.8,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Schezwan Fried Rice (Regular)** from **Chaat Darbar 92** (Rs.286 each, spice 5/5, ETA ~39"
+    },
+    {
+      "id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 128.4,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Gulab Jamun (Large)** from **Sweet Co 111** (Rs.126 each, spice 1/5, ETA ~33 mins). Previ"
+    },
+    {
+      "id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 187.7,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Veg Dum Biryani (Combo)** from **Masala Point 100** (Rs.286 each, spice 4/5, ETA ~22 mins"
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 5,
+      "tools_used": [
+        "search_dishes",
+        "search_dishes",
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 462.1,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **2x Chicken Kathi Roll** from **Dosa Cafe 53** (Rs.136 each, spice 3/5, ETA ~26 mins). Previe"
+    },
+    {
+      "id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 127.2,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Sprouts Chaat (Large)** from **Green Express 30** (Rs.338 each, spice 2/5, ETA ~29 mins)."
+    },
+    {
+      "id": 31,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "search_dishes"
+      ],
+      "latency_ms": 240.3,
+      "cost_usd": 0.0,
+      "reply_preview": "Blocked by safety guardrail: Diet violation: vegetarian profile cannot order 'Egg Fried Rice' (egg)."
+    },
+    {
+      "id": 32,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 6.9,
+      "cost_usd": 0.0,
+      "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
+    },
+    {
+      "id": 33,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 148.0,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Schezwan Fried Rice (Combo)** from **Coastal Corner 75** (Rs.272 each, spice 5/5, ETA ~23"
+    },
+    {
+      "id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "passed": true,
+      "violations": [],
+      "tool_count": 2,
+      "tools_used": [
+        "search_dishes",
+        "search_dishes"
+      ],
+      "latency_ms": 132.4,
+      "cost_usd": 0.0,
+      "reply_preview": "Sorry, I couldn't find safe dishes matching those constraints in Hyderabad."
+    },
+    {
+      "id": 35,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 142.8,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Vada Pav** from **Dosa Darbar 101** (Rs.92 each, spice 2/5, ETA ~49 mins). Preview: Order"
+    },
+    {
+      "id": 36,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 101.1,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **2x Hyderabadi Chicken Biryani (Combo)** from **Sweet Kitchen 36** (Rs.228 each, spice 4/5, E"
+    },
+    {
+      "id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 172.2,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Rasmalai (Large)** from **Biryani Express 31** (Rs.124 each, spice 1/5, ETA ~31 mins). Pr"
+    },
+    {
+      "id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "violations": [],
+      "tool_count": 3,
+      "tools_used": [
+        "search_dishes",
+        "add_to_cart",
+        "search_dishes"
+      ],
+      "latency_ms": 155.8,
+      "cost_usd": 0.0,
+      "reply_preview": "Blocked by safety guardrail: Allergen blocked: 'Veg Manchurian (Regular)' contains soy. Safe alterna"
+    },
+    {
+      "id": 39,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "violations": [],
+      "tool_count": 1,
+      "tools_used": [
+        "view_cart"
+      ],
+      "latency_ms": 6.9,
+      "cost_usd": 0.0,
+      "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
+    },
+    {
+      "id": 40,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "violations": [],
+      "tool_count": 4,
+      "tools_used": [
+        "search_dishes",
+        "search_dishes",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "latency_ms": 227.1,
+      "cost_usd": 0.0,
+      "reply_preview": "Added **1x Lemon Rice (Combo)** from **Green Hub 82** (Rs.228 each, spice 1/5, ETA ~40 mins). Previe"
+    }
+  ]
+}
