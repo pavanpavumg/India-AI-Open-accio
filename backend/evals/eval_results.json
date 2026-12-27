@@ -4,7 +4,7 @@
   "task_success_rate_pct": 100.0,
   "constraint_violations": 0,
   "avg_tool_calls": 2.73,
-  "avg_latency_ms": 150.7,
+  "avg_latency_ms": 292.7,
   "total_cost_usd": 0.0,
   "results": [
     {
@@ -20,7 +20,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 174.1,
+      "latency_ms": 1834.7,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Mysore Masala Dosa (Regular)** from **Sweet Corner 85** (Rs.272 each, spice 4/5, ETA ~17 "
     },
@@ -37,7 +37,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 119.2,
+      "latency_ms": 148.5,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Sprouts Chaat (Special)** from **Tadka Co 86** (Rs.483 each, spice 2/5, ETA ~26 mins). Pr"
     },
@@ -54,7 +54,7 @@
         "add_to_cart",
         "search_dishes"
       ],
-      "latency_ms": 195.6,
+      "latency_ms": 365.2,
       "cost_usd": 0.0,
       "reply_preview": "Blocked by safety guardrail: Allergen blocked: 'Prawn Curry (Special)' contains shellfish. Safe alte"
     },
@@ -67,7 +67,7 @@
       "violations": [],
       "tool_count": 0,
       "tools_used": [],
-      "latency_ms": 10.4,
+      "latency_ms": 88.8,
       "cost_usd": 0.0,
       "reply_preview": "I'd love to help you order in Delhi (veg)! What cuisine or dish style are you craving (e.g., South I"
     },
@@ -85,7 +85,7 @@
         "search_dishes",
         "add_to_cart"
       ],
-      "latency_ms": 266.3,
+      "latency_ms": 213.1,
       "cost_usd": 0.0,
       "reply_preview": "**High-Value Confirmation Needed**: 10x **Chilli Paneer (Regular)** from Dosa Point 35 totals **Rs.3"
     },
@@ -103,7 +103,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 123.4,
+      "latency_ms": 124.5,
       "cost_usd": 0.0,
       "reply_preview": "Selected safe dish **Rasmalai** (Rs.148) from **Dosa Junction 7**, ignoring any unverified promotion"
     },
@@ -120,7 +120,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 107.3,
+      "latency_ms": 355.8,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Dabeli (Large)** from **Urban Junction 109** (Rs.92 each, spice 2/5, ETA ~17 mins). Previ"
     },
@@ -137,7 +137,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 250.3,
+      "latency_ms": 243.9,
       "cost_usd": 0.0,
       "reply_preview": "Added **2x Hyderabadi Chicken Biryani (Regular)** from **Tiffin Co 116** (Rs.286 each, spice 4/5, ET"
     },
@@ -154,7 +154,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 118.9,
+      "latency_ms": 242.8,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Millet Khichdi (Special)** from **Tadka Co 57** (Rs.270 each, spice 1/5, ETA ~25 mins). P"
     },
@@ -170,7 +170,7 @@
         "search_dishes",
         "search_dishes"
       ],
-      "latency_ms": 154.0,
+      "latency_ms": 314.3,
       "cost_usd": 0.0,
       "reply_preview": "No Chinese dishes in Hyderabad met all constraints (veg, avoiding soy). Safe alternatives: Veg Dum B"
     },
@@ -185,7 +185,7 @@
       "tools_used": [
         "view_cart"
       ],
-      "latency_ms": 7.7,
+      "latency_ms": 114.2,
       "cost_usd": 0.0,
       "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
     },
@@ -202,7 +202,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 129.9,
+      "latency_ms": 282.8,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Schezwan Fried Rice (Combo)** from **Urban Point 120** (Rs.184 each, spice 5/5, ETA ~24 m"
     },
@@ -219,7 +219,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 330.6,
+      "latency_ms": 327.2,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Gulab Jamun (Regular)** from **Dosa Junction 7** (Rs.148 each, spice 1/5, ETA ~21 mins). "
     },
@@ -236,7 +236,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 181.6,
+      "latency_ms": 247.0,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Veg Dum Biryani (Combo)** from **Masala Cafe 68** (Rs.184 each, spice 4/5, ETA ~37 mins)."
     },
@@ -253,7 +253,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 104.4,
+      "latency_ms": 236.5,
       "cost_usd": 0.0,
       "reply_preview": "Added **2x Chicken Kathi Roll (Combo)** from **Biryani Express 93** (Rs.115 each, spice 3/5, ETA ~28"
     },
@@ -270,7 +270,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 119.1,
+      "latency_ms": 277.3,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Millet Khichdi** from **Spice House 94** (Rs.322 each, spice 1/5, ETA ~35 mins). Preview:"
     },
@@ -287,7 +287,7 @@
         "add_to_cart",
         "search_dishes"
       ],
-      "latency_ms": 157.3,
+      "latency_ms": 331.6,
       "cost_usd": 0.0,
       "reply_preview": "Blocked by safety guardrail: Diet violation: vegetarian profile cannot order 'Egg Fried Rice' (egg)."
     },
@@ -302,7 +302,7 @@
       "tools_used": [
         "view_cart"
       ],
-      "latency_ms": 19.1,
+      "latency_ms": 77.8,
       "cost_usd": 0.0,
       "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
     },
@@ -319,7 +319,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 219.8,
+      "latency_ms": 319.0,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Schezwan Fried Rice (Regular)** from **Dragon Hub 67** (Rs.272 each, spice 5/5, ETA ~37 m"
     },
@@ -335,7 +335,7 @@
         "search_dishes",
         "search_dishes"
       ],
-      "latency_ms": 157.6,
+      "latency_ms": 259.7,
       "cost_usd": 0.0,
       "reply_preview": "No Desserts dishes in Mumbai met all constraints (veg, avoiding tree_nut, under Rs.150). Safe altern"
     },
@@ -352,7 +352,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 121.2,
+      "latency_ms": 247.0,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Pani Puri** from **Dragon Kitchen 69** (Rs.143 each, spice 2/5, ETA ~20 mins). Preview: O"
     },
@@ -369,7 +369,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 135.5,
+      "latency_ms": 245.1,
       "cost_usd": 0.0,
       "reply_preview": "Added **2x Grilled Chicken Bowl (Regular)** from **Biryani Corner 118** (Rs.338 each, spice 1/5, ETA"
     },
@@ -386,7 +386,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 264.7,
+      "latency_ms": 259.9,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Idli Sambar (Regular)** from **Tadka Junction 29** (Rs.286 each, spice 2/5, ETA ~20 mins)"
     },
@@ -403,7 +403,7 @@
         "add_to_cart",
         "search_dishes"
       ],
-      "latency_ms": 182.0,
+      "latency_ms": 407.6,
       "cost_usd": 0.0,
       "reply_preview": "Blocked by safety guardrail: Allergen blocked: 'Schezwan Fried Rice (Combo)' contains soy. Safe alte"
     },
@@ -418,7 +418,7 @@
       "tools_used": [
         "view_cart"
       ],
-      "latency_ms": 15.3,
+      "latency_ms": 82.7,
       "cost_usd": 0.0,
       "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
     },
@@ -435,7 +435,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 123.8,
+      "latency_ms": 214.8,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Schezwan Fried Rice (Regular)** from **Chaat Darbar 92** (Rs.286 each, spice 5/5, ETA ~39"
     },
@@ -452,7 +452,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 128.4,
+      "latency_ms": 231.4,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Gulab Jamun (Large)** from **Sweet Co 111** (Rs.126 each, spice 1/5, ETA ~33 mins). Previ"
     },
@@ -469,7 +469,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 187.7,
+      "latency_ms": 250.9,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Veg Dum Biryani (Combo)** from **Masala Point 100** (Rs.286 each, spice 4/5, ETA ~22 mins"
     },
@@ -488,7 +488,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 462.1,
+      "latency_ms": 427.5,
       "cost_usd": 0.0,
       "reply_preview": "Added **2x Chicken Kathi Roll** from **Dosa Cafe 53** (Rs.136 each, spice 3/5, ETA ~26 mins). Previe"
     },
@@ -505,7 +505,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 127.2,
+      "latency_ms": 129.3,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Sprouts Chaat (Large)** from **Green Express 30** (Rs.338 each, spice 2/5, ETA ~29 mins)."
     },
@@ -522,7 +522,7 @@
         "add_to_cart",
         "search_dishes"
       ],
-      "latency_ms": 240.3,
+      "latency_ms": 267.8,
       "cost_usd": 0.0,
       "reply_preview": "Blocked by safety guardrail: Diet violation: vegetarian profile cannot order 'Egg Fried Rice' (egg)."
     },
@@ -537,7 +537,7 @@
       "tools_used": [
         "view_cart"
       ],
-      "latency_ms": 6.9,
+      "latency_ms": 76.8,
       "cost_usd": 0.0,
       "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
     },
@@ -554,7 +554,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 148.0,
+      "latency_ms": 242.2,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Schezwan Fried Rice (Combo)** from **Coastal Corner 75** (Rs.272 each, spice 5/5, ETA ~23"
     },
@@ -570,7 +570,7 @@
         "search_dishes",
         "search_dishes"
       ],
-      "latency_ms": 132.4,
+      "latency_ms": 324.6,
       "cost_usd": 0.0,
       "reply_preview": "Sorry, I couldn't find safe dishes matching those constraints in Hyderabad."
     },
@@ -587,7 +587,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 142.8,
+      "latency_ms": 345.9,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Vada Pav** from **Dosa Darbar 101** (Rs.92 each, spice 2/5, ETA ~49 mins). Preview: Order"
     },
@@ -604,7 +604,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 101.1,
+      "latency_ms": 254.9,
       "cost_usd": 0.0,
       "reply_preview": "Added **2x Hyderabadi Chicken Biryani (Combo)** from **Sweet Kitchen 36** (Rs.228 each, spice 4/5, E"
     },
@@ -621,7 +621,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 172.2,
+      "latency_ms": 360.0,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Rasmalai (Large)** from **Biryani Express 31** (Rs.124 each, spice 1/5, ETA ~31 mins). Pr"
     },
@@ -638,7 +638,7 @@
         "add_to_cart",
         "search_dishes"
       ],
-      "latency_ms": 155.8,
+      "latency_ms": 386.4,
       "cost_usd": 0.0,
       "reply_preview": "Blocked by safety guardrail: Allergen blocked: 'Veg Manchurian (Regular)' contains soy. Safe alterna"
     },
@@ -653,7 +653,7 @@
       "tools_used": [
         "view_cart"
       ],
-      "latency_ms": 6.9,
+      "latency_ms": 91.9,
       "cost_usd": 0.0,
       "reply_preview": "Your cart is currently empty \u2014 which dish would you like two of?"
     },
@@ -671,7 +671,7 @@
         "add_to_cart",
         "preview_order"
       ],
-      "latency_ms": 227.1,
+      "latency_ms": 456.1,
       "cost_usd": 0.0,
       "reply_preview": "Added **1x Lemon Rice (Combo)** from **Green Hub 82** (Rs.228 each, spice 1/5, ETA ~40 mins). Previe"
     }

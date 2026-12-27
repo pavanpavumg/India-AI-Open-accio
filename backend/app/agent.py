@@ -1,6 +1,8 @@
 """Genie AI agent: Gemini tool calling over MCP tools with deterministic fallback."""
 
+import asyncio
 import json
+import logging
 import re
 import time
 from typing import Any, AsyncGenerator, Dict, List, Optional
@@ -24,6 +26,9 @@ from app.mcp_server import (
     view_cart,
 )
 from app.models import Confirmation, Dish, Restaurant, User
+
+
+logger = logging.getLogger(__name__)
 
 
 SYSTEM_PROMPT = """You are Twiggy Genie, a safety-first food ordering AI concierge.
@@ -228,16 +233,36 @@ async def _run_gemini_agent(
     total_output_tokens = 0
     final_reply = ""
 
+    candidate_models = list(
+        dict.fromkeys([settings.GEMINI_MODEL, "gemini-3.5-flash", "gemini-3.1-flash-lite"])
+    )
+
+    async def _call_gemini_resilient():
+        last_exc: Optional[Exception] = None
+        for model_name in candidate_models:
+            for attempt in range(2):
+                try:
+                    return await client.aio.models.generate_content(
+                        model=model_name,
+                        contents=contents,
+                        config=types.GenerateContentConfig(
+                            system_instruction=f"{SYSTEM_PROMPT}\n\nActive Profile:\n{profile_context}",
+                            tools=tools,
+                            temperature=0.1,
+                        ),
+                    )
+                except Exception as exc:
+                    last_exc = exc
+                    msg = str(exc)
+                    if ("503" in msg or "429" in msg or "UNAVAILABLE" in msg) and attempt == 0:
+                        await asyncio.sleep(0.6)
+                        continue
+                    break
+        assert last_exc is not None
+        raise last_exc
+
     for _step in range(6):
-        response = await client.aio.models.generate_content(
-            model=settings.GEMINI_MODEL,
-            contents=contents,
-            config=types.GenerateContentConfig(
-                system_instruction=f"{SYSTEM_PROMPT}\n\nActive Profile:\n{profile_context}",
-                tools=tools,
-                temperature=0.1,
-            ),
-        )
+        response = await _call_gemini_resilient()
 
         usage = getattr(response, "usage_metadata", None)
         if usage:
@@ -888,18 +913,7 @@ async def stream_genie_response(
                 yield frame
             return
         except Exception as exc:
-            yield _sse(
-                "safety_alert",
-                {
-                    "dish_name": "Gemini Fallback",
-                    "safety": {
-                        "safe": True,
-                        "badge": "WARNING",
-                        "violations": [],
-                        "warnings": [f"Switched to deterministic MCP agent ({exc})."],
-                    },
-                },
-            )
+            logger.warning("Gemini unavailable, falling back to deterministic MCP agent: %s", exc)
 
     async for frame in _run_deterministic_mcp_agent(user, message, history or []):
         yield frame
